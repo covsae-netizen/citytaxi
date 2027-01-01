@@ -1,0 +1,19 @@
+run = "bash start.sh"
+entrypoint = "server/src/index.js"
+modules = ["nodejs-22"]
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+NODE_ENV = "production"
+HOST = "0.0.0.0"
+PORT = "8080"
+DB_PATH = "/home/runner/citytaxi/data/citytaxi.db"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix", "package.json"]
