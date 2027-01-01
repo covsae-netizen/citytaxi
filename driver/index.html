@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content" />
+  <title>CityTaxi — водитель</title>
+  <meta name="theme-color" content="#0f2a1d" />
+  <link rel="manifest" href="/driver/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icons/app-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icons/app-192.png" />
+  <link rel="stylesheet" href="/driver/app.css" />
+</head>
+<body>
+
+  <header class="top">
+    <button class="brand" id="btn-profile-top">
+      <span class="brand-dot" id="dot"></span>
+      <span>
+        <b id="brand-name">Водитель</b>
+        <small id="brand-car">Заполните профиль</small>
+      </span>
+    </button>
+    <button class="status" id="btn-status" data-state="offline">
+      <span id="status-label">Офлайн</span>
+    </button>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main>
+    <!-- ЛЕНТА -->
+    <section class="view" id="view-feed">
+      <div class="feed-head">
+        <h1>Свободные заказы</h1>
+        <span class="pill" id="feed-count">0</span>
+      </div>
+      <p class="muted small" id="feed-hint">Выйдите на линию, чтобы видеть заказы</p>
+      <div id="feed-list" class="feed-list"></div>
+      <div class="empty" id="feed-empty" hidden>
+        <div class="empty-icon">🚕</div>
+        <div>Пока заказов нет</div>
+        <div class="muted small">Новые появятся здесь автоматически</div>
+      </div>
+    </section>
+
+    <!-- АКТИВНЫЙ ЗАКАЗ -->
+    <section class="view" id="view-active" hidden>
+      <div id="active"></div>
+      <div class="empty" id="active-empty">
+        <div class="empty-icon">🛣</div>
+        <div>Нет активного заказа</div>
+        <div class="muted small">Примите заказ из ленты</div>
+      </div>
+    </section>
+
+    <!-- ПРОФИЛЬ -->
+    <section class="view" id="view-profile" hidden>
+      <h1>Профиль автомобиля</h1>
+      <p class="muted small">Пассажир увидит эти данные после принятия заказа.</p>
+      <div class="form">
+        <label>Имя<input id="p-name" maxlength="40" placeholder="Сергей" /></label>
+        <label>Телефон или Telegram<input id="p-contact" maxlength="60" placeholder="+7 913 000-00-00" inputmode="tel" /></label>
+        <label>Контакт<select id="p-contact-kind">
+          <option value="phone">Телефон</option>
+          <option value="telegram">Telegram</option>
+          <option value="other">Другое</option>
+        </select></label>
+        <div class="row">
+          <label>Марка<input id="p-model" maxlength="40" placeholder="Solaris" /></label>
+          <label>Цвет<input id="p-color" maxlength="24" placeholder="Белый" /></label>
+        </div>
+        <label>Госномер<input id="p-plate" maxlength="16" placeholder="А123БВ 70" /></label>
+        <button class="primary" id="btn-save">Сохранить</button>
+        <div class="stats" id="stats"></div>
+        <p class="muted small" id="device-line"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab on" data-tab="feed"><span>≡</span>Заказы</button>
+    <button class="tab" data-tab="active"><span>◉</span>Заказ<b class="badge" id="tab-badge" hidden></b></button>
+    <button class="tab" data-tab="profile"><span>☰</span>Профиль</button>
+  </nav>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/driver/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

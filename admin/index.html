@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CityTaxi — админка</title>
+  <link rel="icon" href="/assets/icons/app-192.png" />
+  <link rel="stylesheet" href="/admin/app.css" />
+</head>
+<body>
+
+  <!-- вход -->
+  <section class="login" id="login">
+    <form id="login-form">
+      <div class="logo">🚕</div>
+      <h1>CityTaxi · Админ</h1>
+      <p class="muted">Токен печатается в консоли сервера и лежит в&nbsp;<code>data/admin-token.txt</code></p>
+      <input id="token" type="password" placeholder="Токен администратора" autocomplete="off" />
+      <button class="primary" type="submit">Войти</button>
+      <p class="err" id="login-err" hidden>Неверный токен</p>
+    </form>
+  </section>
+
+  <!-- панель -->
+  <div id="app" hidden>
+    <header class="top">
+      <div class="brand">
+        <span class="logo-sm">🚕</span>
+        <div>
+          <b>CityTaxi · Админ</b>
+          <small id="city">—</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="live"><i></i> обновлено <span id="updated">—</span></span>
+        <button class="ghost" id="btn-refresh">Обновить</button>
+        <button class="ghost" id="btn-logout">Выйти</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <nav class="tabs">
+      <button class="tab on" data-tab="orders">Активные заказы</button>
+      <button class="tab" data-tab="drivers">Водители</button>
+      <button class="tab" data-tab="history">История</button>
+    </nav>
+
+    <section class="panel" id="panel-orders">
+      <div class="table-wrap" id="orders-table"></div>
+    </section>
+
+    <section class="panel" id="panel-drivers" hidden>
+      <div class="table-wrap" id="drivers-table"></div>
+    </section>
+
+    <section class="panel" id="panel-history" hidden>
+      <div class="filters">
+        <button class="chip on" data-status="all">Все</button>
+        <button class="chip" data-status="completed">Завершённые</button>
+        <button class="chip" data-status="cancelled">Отменённые</button>
+      </div>
+      <div class="table-wrap" id="history-table"></div>
+    </section>
+  </div>
+
+  <dialog id="detail">
+    <div class="dialog-head">
+      <h2 id="d-title">Заказ</h2>
+      <button class="ghost" id="d-close">✕</button>
+    </div>
+    <div id="d-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="/admin/app.js"></script>
+</body>
+</html>

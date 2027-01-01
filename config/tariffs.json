@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "currency": "RUB",
+  "baseFare": 90,
+  "perKm": 25,
+  "perMin": 0,
+  "minimumFare": 150,
+  "roundTo": 10,
+  "boost": {
+    "step": 20,
+    "downStep": 10,
+    "max": 400,
+    "floorBelowSuggested": 50
+  },
+  "waiting": {
+    "freeSec": 180,
+    "perMin": 5
+  },
+  "cancel": {
+    "passengerFeeAfterArrived": 100
+  },
+  "search": {
+    "ttlSec": 900,
+    "requeueTtlSec": 600,
+    "urgentTtlSec": 600
+  }
+}

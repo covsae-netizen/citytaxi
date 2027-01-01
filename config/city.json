@@ -1,0 +1,10 @@
+{
+  "id": "seversk",
+  "name": "Северск",
+  "region": "Томская область",
+  "center": { "lat": 56.6, "lon": 84.88 },
+  "zoom": 13,
+  "bbox": { "minLat": 56.55, "maxLat": 56.66, "minLon": 84.78, "maxLon": 84.97 },
+  "searchRadiusM": 15000,
+  "mapStyleUrl": "https://tiles.openfreemap.org/styles/liberty"
+}

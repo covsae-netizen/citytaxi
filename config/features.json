@@ -1,0 +1,11 @@
+{
+  "chat": true,
+  "boost": true,
+  "sound": true,
+  "autoCancelNoDrivers": true,
+  "maxActiveOrdersPerPassenger": 1,
+  "driverUnstableAfterSec": 30,
+  "driverRequeueAfterSec": 180,
+  "passengerNoShowAutoCancelSec": 300,
+  "feedBroadcast": true
+}

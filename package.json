@@ -1,0 +1,30 @@
+{
+  "name": "citytaxi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CityTaxi (Северск) — некоммерческий сервис заказа поездок без авторизации",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test \"server/test/*.test.js\"",
+    "backup": "node scripts/backup-db.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "tunnel": "tools\\cloudflared.exe tunnel --url http://127.0.0.1:3000 --no-autoupdate",
+    "bundle": "node scripts/bundle.mjs",
+    "space": "node scripts/make-space.mjs",
+    "verify": "npm test && npm run smoke"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "better-sqlite3": "^11.3.0",
+    "fastify": "^4.28.1",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
